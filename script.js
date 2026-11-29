@@ -145,9 +145,25 @@ if (serviceCards.length) {
 }
 
 if (window.location.pathname.endsWith('/digital-launch.html')) {
+  document.body.classList.add('digital-launch-page');
   const digitalHero = document.querySelector('.page-hero');
   if (digitalHero) {
+    const digitalHeading = digitalHero.querySelector('h1');
+    if (digitalHeading) digitalHeading.innerHTML = 'Your business deserves<br>a <em>better website.</em>';
     digitalHero.insertAdjacentHTML('afterend', `<section class="digital-3d-panel section" aria-labelledby="digital-3d-title"><div><p class="section-kicker">Digital experience</p><h2 id="digital-3d-title">One clear experience, designed for every screen.</h2><p>Responsive delivery keeps the business message consistent across desktop, tablet and mobile—while the content, interface and final scope remain tailored to the client.</p></div><picture><source type="image/webp" srcset="assets/visuals/digital-launch-3d-800.webp 800w, assets/visuals/digital-launch-3d-1360.webp 1360w" sizes="(max-width: 760px) 100vw, 48vw"><img src="assets/approach-plan.jpg" width="1360" height="765" loading="lazy" decoding="async" alt="Three-dimensional visual of a responsive website across desktop, tablet and mobile devices."></picture></section>`);
+  }
+  const pricingSection = document.querySelector('.page-content .feature-list')?.closest('.page-content');
+  const packages = pricingSection?.querySelector('.feature-list');
+  if (packages) {
+    packages.classList.add('launch-pricing');
+    const pageCounts = ['Up to 5 Pages', 'Up to 8 Pages', 'Up to 12 Pages'];
+    packages.querySelectorAll('article').forEach((card, index) => {
+      card.classList.add('launch-package');
+      if (index === 1) card.classList.add('is-popular');
+      card.insertAdjacentHTML('beforeend', `<p class="package-page-count">${pageCounts[index] || ''}</p>`);
+      if (index === 1) card.insertAdjacentHTML('afterbegin', '<span class="popular-label">Most Popular</span>');
+    });
+    pricingSection.insertAdjacentHTML('beforeend', `<div class="launch-benefits" aria-label="Digital Launch benefits"><span>Professional &amp; Brand-Aligned Design</span><span>Responsive on All Devices</span><span>Secure Cloud Deployment</span><span>Scalable for Business Growth</span></div><div class="launch-inclusions"><span>Websites</span><span>Enquiry Forms</span><span>SEO</span><span>Business Email Setup</span><span>Ongoing Support</span></div><a class="launch-consultation" href="contact.html">Book Your Free Website Consultation <span aria-hidden="true">→</span></a>`);
   }
 }
 
@@ -158,16 +174,36 @@ if (window.location.pathname === '/' || window.location.pathname.endsWith('/inde
   if (homeHeader) {
     homeHeader.classList.add('v5-header');
     homeHeader.querySelector('.wordmark')?.replaceWith(Object.assign(document.createElement('a'), { className: 'brand-logo', href: 'index.html', innerHTML: '<img class="brand-logo-mark" src="assets/neo-systems-logo.svg" width="56" height="56" alt=""><span class="brand-logo-copy"><b>NSIPL</b><small>Neo Systems &amp; Infrastructure Pvt. Ltd.</small></span>' }));
-    nav.innerHTML = '<a class="active" aria-current="page" href="index.html">Home</a><a href="services.html">Solutions</a><a href="neotimex.html">NeoTimex</a><a href="digital-launch.html">Digital Launch</a><a href="about.html">About</a><a href="contact.html">Contact</a><a class="nav-cta" href="contact.html">Get in Touch <span aria-hidden="true">→</span></a>';
+    nav.innerHTML = '<a class="active" aria-current="page" href="index.html">Home</a><a href="services.html">Solutions</a><a href="neotimex.html">NeoTimex</a><a href="digital-launch.html">Digital Launch</a><a href="about.html">About</a><a href="contact.html">Contact</a><a class="nav-cta" href="contact.html">Get in Touch <span aria-hidden="true">→</span></a><a class="mobile-call-link" href="tel:+917499711255"><span>Call Neo Systems</span>+91 74997 11255</a><a class="mobile-whatsapp-link" href="https://wa.me/917499711255" target="_blank" rel="noopener noreferrer"><span class="whatsapp-symbol" aria-hidden="true">☎</span><span class="mobile-whatsapp-copy"><span>WhatsApp Neo Systems</span>+91 74997 11255</span></a>';
   }
   const main = document.querySelector('main');
   if (main) main.innerHTML = `
-    <section class="v5-hero" id="top" aria-labelledby="hero-title"><picture class="v5-hero-image"><source type="image/webp" srcset="assets/home/security-enterprise-800.webp 800w, assets/home/security-enterprise-1360.webp 1360w" sizes="100vw"><img src="assets/surveillance-hero.jpg" width="1440" height="810" fetchpriority="high" decoding="async" alt="CCTV camera and secure IT infrastructure in a modern business environment."></picture><div class="v5-shell hero-content"><h1 id="hero-title">Technology That<br>Protects, Connects &amp;<br><em>Powers Your Business.</em></h1><p>End-to-end solutions in security and surveillance, IT infrastructure, workforce solutions, and digital services to help businesses operate more securely, efficiently, and digitally.</p><div class="hero-actions"><a class="button button-primary" href="services.html">Explore Our Solutions <span aria-hidden="true">→</span></a><a class="button button-outline" href="contact.html">Contact Us</a></div></div></section>
-    <section class="v5-shell solutions-strip" aria-label="NSIPL solutions"><a class="solution-card" href="services.html#security"><span class="solution-icon">◉</span><span><strong>Security &amp;<br>Surveillance</strong><small>CCTV, IP Cameras,<br>Access Control</small></span><b>→</b></a><a class="solution-card" href="services.html#infrastructure"><span class="solution-icon">▤</span><span><strong>IT Infrastructure</strong><small>Networking, Systems<br>&amp; Technical Support</small></span><b>→</b></a><a class="solution-card" href="neotimex.html"><span class="solution-icon">♟</span><span><strong>NeoTimex</strong><small>Employee Management<br>&amp; Payroll Solution</small></span><b>→</b></a><a class="solution-card" href="digital-launch.html"><span class="solution-icon">◎</span><span><strong>Digital Launch</strong><small>Website Development<br>&amp; SEO</small></span><b>→</b></a></section>
+    <section class="v5-hero" id="top" aria-labelledby="hero-title"><picture class="v5-hero-image"><img src="assets/home/security-datacentre-v5.png" width="1536" height="864" fetchpriority="high" decoding="async" alt="CCTV camera, secure data-centre servers and digital security shield."></picture><div class="v5-shell hero-content"><h1 id="hero-title">Technology That<br>Protects, Connects &amp;<br><em>Powers Your Business.</em></h1><p>End-to-end solutions in security and surveillance, IT infrastructure, workforce solutions, and digital services to help businesses operate more securely, efficiently, and digitally.</p><div class="hero-actions"><a class="button button-primary" href="services.html">Explore Our Solutions <span aria-hidden="true">→</span></a><a class="button button-outline" href="contact.html">Contact Us</a></div></div></section>
+    <section class="v5-shell solutions-strip" aria-label="NSIPL solutions"><a class="solution-card" href="services.html#security"><svg class="solution-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 23h23l6 7v9H16L8 32zM36 16l7 4v13l-6-2zM17 19l5-7h13l3 11"/><circle cx="27" cy="28" r="5"/></svg><span><strong>Security &amp;<br>Surveillance</strong><small>CCTV, IP Cameras,<br>Access Control</small></span><b>→</b></a><a class="solution-card" href="services.html#infrastructure"><svg class="solution-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="7" width="28" height="10" rx="2"/><rect x="10" y="20" width="28" height="10" rx="2"/><rect x="10" y="33" width="28" height="8" rx="2"/><path d="M16 12h2m0 13h2m0 12h2"/></svg><span><strong>IT Infrastructure</strong><small>Networking, Systems<br>&amp; Technical Support</small></span><b>→</b></a><a class="solution-card" href="neotimex.html"><svg class="solution-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="15" r="6"/><circle cx="31" cy="15" r="6"/><path d="M5 39c0-8 5-13 12-13s12 5 12 13M24 39c0-8 5-13 12-13s11 5 11 13"/></svg><span><strong>NeoTimex</strong><small>Employee Management<br>&amp; Payroll Solution</small></span><b>→</b></a><a class="solution-card" href="digital-launch.html"><svg class="solution-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c6 6 6 28 0 34M24 7c-6 6-6 28 0 34"/></svg><span><strong>Digital Launch</strong><small>Website Development<br>&amp; SEO</small></span><b>→</b></a></section>
     <section class="v5-shell v5-benefits" aria-labelledby="why-title"><div class="benefits-copy"><h2 id="why-title">Why NSIPL</h2><p>Reliable technology solutions. Measurable business impact.</p></div><div class="benefit-grid"><article><span>♢</span><h3>Trusted &amp; Reliable</h3><p>Secure and dependable solutions.</p></article><article><span>⚙</span><h3>End-to-End Expertise</h3><p>From setup to support.</p></article><article><span>⌁</span><h3>Business-Centric</h3><p>Solutions for your growth.</p></article><article><span>↗</span><h3>Future-Ready</h3><p>Built for tomorrow.</p></article></div></section>
-    <section class="v5-shell location-wrap"><div class="location-card"><div><span class="location-pin">●</span><h2>Our Service Locations</h2><p>NSIPL operates from Pune, Maharashtra, supporting confirmed onsite and remote requirements.</p><a class="coverage-button" href="contact.html">Check Coverage Areas <span aria-hidden="true">→</span></a></div><div class="india-mark" aria-hidden="true">INDIA</div></div></section>
-    <section class="v5-shell feature-panel neotimex-panel" aria-labelledby="neo-title"><div class="feature-copy"><p class="panel-label">Mobile-First Solution</p><h2 id="neo-title">Neo<span>Timex</span></h2><h3>Employee Management &amp; Payroll</h3><p>A mobile-first solution to simplify employee attendance, workforce management, leave tracking, and salary administration.</p><ul><li>Employee &amp; Attendance Management</li><li>Leave &amp; Shift Management</li><li>Salary &amp; Payroll Processing</li><li>Employee &amp; Admin Access</li></ul><a class="button button-primary" href="neotimex.html">Explore NeoTimex <span aria-hidden="true">→</span></a></div><div class="product-visual"><img src="assets/neotimex-hero.jpg" width="1440" height="810" loading="lazy" decoding="async" alt="NeoTimex mobile-first attendance product illustration."></div></section>
-    <section class="v5-shell feature-panel digital-panel" aria-labelledby="digital-title"><div class="feature-copy"><h2 id="digital-title">Digital Launch</h2><p>Professional, mobile-ready websites designed to help businesses establish a stronger digital presence.</p><ul><li>Modern &amp; Responsive Design</li><li>SEO Ready</li><li>Business Enquiry Integration</li><li>Affordable Website Packages</li></ul><a class="button button-primary" href="digital-launch.html">Explore Website Packages <span aria-hidden="true">→</span></a></div><div class="product-visual"><picture><source type="image/webp" srcset="assets/digital-launch/responsive-web-design-800.webp 800w, assets/digital-launch/responsive-web-design-1360.webp 1360w" sizes="(max-width: 760px) 100vw, 47vw"><img src="assets/approach-plan.jpg" width="1360" height="765" loading="lazy" decoding="async" alt="Responsive website design shown across desktop and mobile devices."></picture></div></section>`;
+    <section class="v5-shell location-wrap"><div class="location-card"><div><span class="location-pin">●</span><h2>Our Service Locations</h2><p>NSIPL operates from Pune, Maharashtra, supporting confirmed onsite and remote requirements.</p><a class="coverage-button" href="contact.html">Check Coverage Areas <span aria-hidden="true">→</span></a></div><svg class="india-mark" viewBox="0 0 160 190" aria-label="India service location graphic"><path d="M59 8l18 14 7 21 24 10-2 19 16 15-15 17 7 21-22 15-8 24-19 12-8-19-20-8-8-25-18-8 7-18-8-20 14-14 1-23 18-12z"/></svg></div></section>
+    <section class="v5-shell feature-panel neotimex-panel" aria-labelledby="neo-title"><div class="feature-copy"><p class="panel-label">Mobile-First Solution</p><h2 id="neo-title">Neo<span>Timex</span></h2><h3>Employee Management &amp; Payroll</h3><p>A mobile-first solution to simplify employee attendance, workforce management, leave tracking, and salary administration.</p><ul><li>Employee &amp; Attendance Management</li><li>Leave &amp; Shift Management</li><li>Salary &amp; Payroll Processing</li><li>Employee &amp; Admin Access</li></ul><a class="button button-primary" href="neotimex.html">Explore NeoTimex <span aria-hidden="true">→</span></a></div><div class="product-visual"><img src="assets/neotimex-index-final.png" width="1498" height="983" loading="lazy" decoding="async" alt="Illustrative NeoTimex employee management mobile and dashboard experience."></div></section>
+    <section class="v5-shell feature-panel digital-panel" aria-labelledby="digital-title"><div class="feature-copy"><h2 id="digital-title">Digital Launch</h2><p>Professional, mobile-ready websites designed to help businesses establish a stronger digital presence.</p><ul><li>Modern &amp; Responsive Design</li><li>SEO Ready</li><li>Business Enquiry Integration</li><li>Affordable Website Packages</li></ul><a class="button button-primary" href="digital-launch.html">Explore Website Packages <span aria-hidden="true">→</span></a></div><div class="product-visual"><img src="assets/digital-launch-showcase-v5.png" width="1672" height="941" loading="lazy" decoding="async" alt="Illustrative laptop and phone preview of a responsive business website."></div></section>`;
+  const benefitSection = main.querySelector('.v5-benefits');
+  const locationSection = main.querySelector('.location-wrap');
+  if (benefitSection && locationSection) {
+    benefitSection.classList.remove('v5-shell');
+    locationSection.classList.remove('v5-shell');
+    const layout = document.createElement('div');
+    layout.className = 'v5-shell home-midgrid';
+    benefitSection.before(layout);
+    layout.append(benefitSection, locationSection);
+  }
+  const neoPanel = main.querySelector('.neotimex-panel');
+  const digitalPanel = main.querySelector('.digital-panel');
+  if (neoPanel && digitalPanel) {
+    neoPanel.classList.remove('v5-shell');
+    digitalPanel.classList.remove('v5-shell');
+    const layout = document.createElement('div');
+    layout.className = 'v5-shell home-product-grid';
+    neoPanel.before(layout);
+    layout.append(neoPanel, digitalPanel);
+  }
 }
 
 const footer = document.querySelector('footer');
@@ -254,7 +290,39 @@ if (window.location.pathname.endsWith('/contact.html') && contactMain) {
   });
 }
 
+const visualPageSets = {
+  'neotimex.html': [
+    ['assets/neotimex-page-hero.png', 'NeoTimex mobile attendance app and employee management dashboard.', 'Mobile-first workforce experience'],
+    ['assets/visuals/network-3d-1360.webp', 'Connected workplace technology and systems infrastructure.', 'Connected workplace systems'],
+  ],
+  'digital-launch.html': [
+    ['assets/visuals/digital-launch-3d-1360.webp', 'Responsive website experience across devices.', 'Designed for every screen'],
+    ['assets/digital-launch/responsive-web-design-1360.webp', 'Professional website shown on desktop and mobile.', 'A polished digital presence'],
+  ],
+  'approach.html': [
+    ['assets/visuals/security-3d-1360.webp', 'Security and surveillance planning visual.', 'Site-aware security planning'],
+    ['assets/visuals/network-3d-1360.webp', 'Network infrastructure planning visual.', 'Infrastructure with context'],
+  ],
+  'contact.html': [
+    ['assets/about-consultation.jpg', 'Professionals reviewing a technology plan.', 'A practical conversation'],
+    ['assets/visuals/security-3d-1360.webp', 'CCTV and access-control technology visual.', 'Technology requirements, clarified'],
+  ],
+  'privacy.html': [
+    ['assets/visuals/security-3d-1360.webp', 'Secure technology environment representing careful information handling.', 'Privacy begins with responsible handling'],
+    ['assets/visuals/network-3d-1360.webp', 'Connected workplace infrastructure representing protected digital services.', 'Secure, connected systems'],
+  ],
+  'terms.html': [
+    ['assets/about-consultation.jpg', 'Professionals reviewing a technology plan together.', 'Clear conversations, clear expectations'],
+    ['assets/approach-plan.jpg', 'Technology planning workspace for a business requirement.', 'Agreements built around the requirement'],
+  ],
+};
+const currentVisualSet = visualPageSets[window.location.pathname.split('/').pop()];
+if (currentVisualSet && contactMain) {
+  const visuals = currentVisualSet.map(([src, alt, caption]) => `<figure><img src="${src}" width="1360" height="765" loading="lazy" decoding="async" alt="${alt}"><figcaption>${caption}</figcaption></figure>`).join('');
+  contactMain.insertAdjacentHTML('beforeend', `<section class="page-visual-strip section" aria-label="NSIPL in context">${visuals}</section>`);
+}
+
 if (footer) {
   footer.className = 'site-footer';
-  footer.innerHTML = `<div class="footer-main v5-footer"><div class="footer-brand"><a class="footer-logo" href="index.html"><img class="footer-logo-mark" src="assets/neo-systems-logo.svg" width="56" height="56" alt=""><span><b>NSIPL</b><small>Neo Systems &amp; Infrastructure Pvt. Ltd.</small></span></a><p>Neo Systems &amp; Infrastructure Pvt. Ltd. delivers practical technology solutions for more secure, connected and digital businesses.</p></div><div class="footer-explore"><p class="footer-label">Quick Links</p><nav aria-label="Footer links"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="contact.html">Contact</a></nav></div><div class="footer-explore"><p class="footer-label">Our Solutions</p><nav aria-label="Footer solutions"><a href="services.html">Security &amp; Surveillance</a><a href="services.html">IT Infrastructure</a><a href="neotimex.html">NeoTimex</a><a href="digital-launch.html">Digital Launch</a></nav></div><div class="footer-connect"><p class="footer-label">Contact Us</p><a href="tel:+917499711255">+91 74997 11255</a><a href="mailto:info.neosystems@gmail.com">info.neosystems@gmail.com</a><p>Avadhoot Complex, Office No 2, Sr No 32, Bharti VidyaPeeth, Ambegaon, Maharastra Pune-411046</p><a href="https://wa.me/917499711255" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} Neo Systems &amp; Infrastructure Pvt. Ltd. All Rights Reserved.</span><div><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></div></div>`;
+  footer.innerHTML = `<div class="footer-main v5-footer"><div class="footer-brand"><a class="footer-logo" href="index.html"><img class="footer-logo-mark" src="assets/neo-systems-logo.svg" width="56" height="56" alt=""><span><b>NSIPL</b><small>Neo Systems &amp; Infrastructure Pvt. Ltd.</small></span></a><p>Neo Systems &amp; Infrastructure Pvt. Ltd. delivers practical technology solutions for more secure, connected and digital businesses.</p></div><div class="footer-explore"><p class="footer-label">Quick Links</p><nav aria-label="Footer links"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="contact.html">Contact</a></nav></div><div class="footer-explore"><p class="footer-label">Our Solutions</p><nav aria-label="Footer solutions"><a href="services.html">Security &amp; Surveillance</a><a href="services.html">IT Infrastructure</a><a href="neotimex.html">NeoTimex</a><a href="digital-launch.html">Digital Launch</a></nav></div><div class="footer-connect"><p class="footer-label">Contact Us</p><a href="tel:+917499711255">+91 74997 11255</a><a href="mailto:info.neosystems@gmail.com">info.neosystems@gmail.com</a><p>Avadhoot Complex, Office No 2, Sr No 32, Bharti VidyaPeeth, Ambegaon, Maharastra Pune-411046</p><a class="footer-whatsapp" href="https://wa.me/917499711255" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☎</span> WhatsApp</a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} Neo Systems &amp; Infrastructure Pvt. Ltd. All Rights Reserved.</span><div><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></div></div>`;
 }
