@@ -45,24 +45,21 @@ async function verifyTurnstile(token, request, secret) {
     body,
   });
   if (!response.ok) return false;
-  const result = await response.json();
-  return result.success === true;
+  return (await response.json()).success === true;
 }
 
-export async function onRequestGet({ env }) {
-  return json({
-    ready: Boolean(env.PUBLIC_TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET_KEY && env.CONTACT_WEBHOOK_URL),
-    turnstileSiteKey: env.PUBLIC_TURNSTILE_SITE_KEY || null,
-  });
-}
-
-export async function onRequestPost({ request, env }) {
-  const requestUrl = new URL(request.url);
-  const origin = request.headers.get('Origin');
-  if (origin && origin !== requestUrl.origin) return json({ error: 'This request was blocked.' }, 403);
-  if (!request.headers.get('Content-Type')?.includes('application/json')) {
-    return json({ error: 'Invalid enquiry format.' }, 415);
+async function enquiry(request, env) {
+  if (request.method === 'GET') {
+    return json({
+      ready: Boolean(env.PUBLIC_TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET_KEY && env.CONTACT_WEBHOOK_URL),
+      turnstileSiteKey: env.PUBLIC_TURNSTILE_SITE_KEY || null,
+    });
   }
+  if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);
+
+  const origin = request.headers.get('Origin');
+  if (origin && origin !== new URL(request.url).origin) return json({ error: 'This request was blocked.' }, 403);
+  if (!request.headers.get('Content-Type')?.includes('application/json')) return json({ error: 'Invalid enquiry format.' }, 415);
 
   let payload;
   try {
@@ -70,12 +67,11 @@ export async function onRequestPost({ request, env }) {
   } catch {
     return json({ error: 'Invalid enquiry format.' }, 400);
   }
-
   if (clean(payload.website, 200)) return json({ error: 'Unable to process this enquiry.' }, 400);
-  const { enquiry, errors } = validate(payload);
+
+  const { enquiry: details, errors } = validate(payload);
   if (Object.keys(errors).length) return json({ error: 'Please correct the highlighted details.', fields: errors }, 422);
   if (!payload.consent) return json({ error: 'Please confirm that we may use these details to respond.' }, 422);
-
   if (!env.TURNSTILE_SECRET_KEY || !env.CONTACT_WEBHOOK_URL) {
     return json({ error: 'Online enquiries are not configured. Please call, email, or use WhatsApp.' }, 503);
   }
@@ -90,17 +86,18 @@ export async function onRequestPost({ request, env }) {
       'Content-Type': 'application/json',
       ...(env.CONTACT_WEBHOOK_AUTH ? { Authorization: `Bearer ${env.CONTACT_WEBHOOK_AUTH}` } : {}),
     },
-    body: JSON.stringify({
-      event: 'website_enquiry',
-      reference,
-      receivedAt: new Date().toISOString(),
-      enquiry,
-    }),
+    body: JSON.stringify({ event: 'website_enquiry', reference, receivedAt: new Date().toISOString(), enquiry: details }),
   });
-
   if (!delivery.ok) {
     console.error('Enquiry delivery failed', { reference, status: delivery.status });
     return json({ error: 'We could not securely deliver your enquiry. Please use phone, email, or WhatsApp.' }, 502);
   }
   return json({ accepted: true, reference }, 201);
 }
+
+export default {
+  async fetch(request, env) {
+    if (new URL(request.url).pathname === '/api/enquiry') return enquiry(request, env);
+    return env.ASSETS.fetch(request);
+  },
+};

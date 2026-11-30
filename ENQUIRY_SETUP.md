@@ -1,10 +1,10 @@
 # Enquiry delivery setup
 
-The enquiry form is implemented as a Cloudflare Pages Function at `/api/enquiry`. It validates every submission on the server, requires Cloudflare Turnstile, and sends the validated record to an approved capture webhook. It never reports success until that webhook returns a successful response.
+The enquiry form is implemented by the site's Cloudflare Worker at `/api/enquiry`. It validates every submission on the server, requires Cloudflare Turnstile, and sends the validated record to an approved capture webhook. It never reports success until that webhook returns a successful response.
 
-## Required Cloudflare Pages variables
+## Required Cloudflare Worker variables
 
-Configure these separately for Preview and Production in **Settings → Environment variables**:
+Configure these for the production Worker in **Settings → Variables and Secrets**. Keep the secret values out of Git.
 
 | Variable | Type | Purpose |
 | --- | --- | --- |

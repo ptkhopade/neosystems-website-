@@ -1,0 +1,14 @@
+.git/
+.github/
+.assetsignore
+.gitignore
+_worker.js
+wrangler.json
+functions/
+scripts/
+tmp/
+output/
+README.md
+CONTENT_APPROVAL.md
+PROJECT_UNDERSTANDING_AND_INDIA_LAUNCH_READINESS.md
+ENQUIRY_SETUP.md
