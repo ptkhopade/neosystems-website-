@@ -30,26 +30,36 @@
 <main id="main">
 <section class="page-hero contact-page-hero">
 <div>
-<p class="section-kicker">Contact</p>
-<h1>Start with your current requirement.</h1>
-<p>Whether the conversation is about CCTV support or NeoTimex, we first need to understand the setting and outcome you need.</p>
+<p class="section-kicker">Contact Neo Systems</p>
+<h1>Let’s start with the right conversation.</h1>
+<p>Tell us whether you need security, infrastructure, a NeoTimex demo, or a website consultation.</p>
 </div>
-<img src="assets/surveillance-hero.jpg" width="1440" height="810" fetchpriority="high" alt="Conceptual surveillance environment for a security-services inquiry." />
+<img src="assets/photography/surveillance-office.jpg" srcset="assets/photography/800/surveillance-office.jpg 800w, assets/photography/surveillance-office.jpg 1536w" sizes="(max-width: 760px) 100vw, 50vw" width="1536" height="864" fetchpriority="high" alt="Illustrative office security environment for a services enquiry." />
 </section>
-<section class="section contact-grid">
-<div>
-<p class="section-kicker">For your next iteration</p>
-<h2>Establish the right route.</h2>
-<p>Approved contact channels and an enquiry owner are required before this becomes a live lead-capture page. This draft intentionally does not collect or transmit visitor information.</p>
-</div>
-<aside>
-<h3>Approval needed before launch</h3>
-<ul>
-<li>Approved phone, email and enquiry recipient</li>
-<li>Business address and service coverage area</li>
-<li>Privacy notice and form-handling process</li>
-</ul>
+<section class="contact-page section">
+<aside class="contact-methods">
+<p class="section-kicker">Choose a route</p>
+<a href="services.html"><span>01</span><strong>Security, surveillance &amp; infrastructure</strong><b>↗</b></a>
+<a href="digital-launch.html"><span>02</span><strong>Website &amp; digital launch consultation</strong><b>↗</b></a>
+<a href="neotimex.html"><span>03</span><strong>NeoTimex product enquiries</strong><b>↗</b></a>
+<div class="contact-approval"><strong>Approved contact channels</strong><p><a href="tel:+917499711255">Call +91 74997 11255</a><br /><a href="mailto:info.neosystems@gmail.com">Email info.neosystems@gmail.com</a><br /><a href="https://wa.me/917499711255?text=Hello%20Neo%20Systems%2C%20I%20would%20like%20to%20discuss%20a%20requirement." target="_blank" rel="noopener noreferrer">WhatsApp click-to-chat ↗</a></p><p><strong>Visit us</strong><br />Avadhoot Complex, Office No 2, Sr No 32, Bharti VidyaPeeth, Ambegaon, Maharastra Pune-411046</p></div>
 </aside>
+<section class="contact-form-panel" aria-labelledby="enquiry-title">
+<p class="section-kicker">Secure enquiry</p>
+<h2 id="enquiry-title">Tell us what you need.</h2>
+<p>Send a secure enquiry, or use an approved direct contact channel.</p>
+<form id="inquiry-form" action="/api/enquiry" method="post" novalidate>
+<label>Full name<input name="name" autocomplete="name" required placeholder="Your name" /></label>
+<label>Work email<input name="email" type="email" autocomplete="email" required placeholder="you@company.com" /></label>
+<label>Company<input name="company" autocomplete="organization" required placeholder="Organisation name" /></label>
+<label>Phone<input name="phone" type="tel" autocomplete="tel" required placeholder="Phone number" /></label>
+<label class="form-wide">Enquiry type<select name="intent" required><option value="contact-us">Contact Us</option><option value="request-quote">Request a Quote</option><option value="neotimex-demo">NeoTimex Demo Request</option><option value="website-consultation">Website Consultation</option></select></label>
+<label class="form-wide">How can we help?<textarea name="message" required placeholder="Briefly describe your requirement"></textarea></label>
+<label class="form-wide enquiry-consent"><input name="consent" type="checkbox" required /> I agree that Neo Systems may use these details to respond to this enquiry.</label>
+<div class="enquiry-honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+<div class="form-wide"><div id="turnstile-widget" aria-label="Spam protection"></div><button class="button button-primary" type="submit">Send secure enquiry</button><p class="form-status" role="status" aria-live="polite"></p></div>
+</form>
+</section>
 </section>
 </main>
 <footer>
