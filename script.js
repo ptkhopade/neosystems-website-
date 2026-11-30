@@ -123,7 +123,7 @@ if (serviceCards.length) {
   const showServiceDetail = (serviceKey) => {
     const detail = serviceDetails[serviceKey];
     if (!detail) return;
-    serviceDialog.innerHTML = `<button class="service-dialog-close" type="button" aria-label="Close service details">×</button><p class="section-kicker">Service overview</p><h2 id="service-dialog-title">${detail.title}</h2><p class="service-dialog-intro">${detail.intro}</p><div class="service-dialog-points"><section><h3>What to consider</h3><p>${detail.focus}</p></section><section><h3>How NSIPL can help</h3><p>${detail.approach}</p></section></div><a class="button button-primary" href="contact.html">Discuss this requirement</a>`;
+    serviceDialog.innerHTML = `<button class="service-dialog-close" type="button" aria-label="Close service details">×</button><p class="section-kicker">Service overview</p><h2 id="service-dialog-title">${detail.title}</h2><p class="service-dialog-intro">${detail.intro}</p><div class="service-dialog-points"><section><h3>What to consider</h3><p>${detail.focus}</p></section><section><h3>How NSIPL can help</h3><p>${detail.approach}</p></section></div><a class="button button-primary" href="contact.html?type=request-quote">Request a Quote</a>`;
     serviceDialog.showModal();
     serviceDialog.querySelector('.service-dialog-close').focus();
   };
@@ -163,7 +163,7 @@ if (window.location.pathname.endsWith('/digital-launch.html')) {
       card.insertAdjacentHTML('beforeend', `<p class="package-page-count">${pageCounts[index] || ''}</p>`);
       if (index === 1) card.insertAdjacentHTML('afterbegin', '<span class="popular-label">Most Popular</span>');
     });
-    pricingSection.insertAdjacentHTML('beforeend', `<div class="launch-benefits" aria-label="Digital Launch benefits"><span>Professional &amp; Brand-Aligned Design</span><span>Responsive on All Devices</span><span>Secure Cloud Deployment</span><span>Scalable for Business Growth</span></div><div class="launch-inclusions"><span>Websites</span><span>Enquiry Forms</span><span>SEO</span><span>Business Email Setup</span><span>Ongoing Support</span></div><a class="launch-consultation" href="contact.html">Book Your Free Website Consultation <span aria-hidden="true">→</span></a>`);
+    pricingSection.insertAdjacentHTML('beforeend', `<div class="launch-benefits" aria-label="Digital Launch benefits"><span>Professional &amp; Brand-Aligned Design</span><span>Responsive on All Devices</span><span>Secure Cloud Deployment</span><span>Scalable for Business Growth</span></div><div class="launch-inclusions"><span>Websites</span><span>Enquiry Forms</span><span>SEO</span><span>Business Email Setup</span><span>Ongoing Support</span></div><a class="launch-consultation" href="contact.html?type=website-consultation">Book Your Free Website Consultation <span aria-hidden="true">→</span></a>`);
   }
 }
 
@@ -178,12 +178,12 @@ if (window.location.pathname === '/' || window.location.pathname.endsWith('/inde
   }
   const main = document.querySelector('main');
   if (main) main.innerHTML = `
-    <section class="v5-hero" id="top" aria-labelledby="hero-title"><picture class="v5-hero-image"><img src="assets/home/security-datacentre-v5.png" width="1536" height="864" fetchpriority="high" decoding="async" alt="CCTV camera, secure data-centre servers and digital security shield."></picture><div class="v5-shell hero-content"><h1 id="hero-title">Technology That<br>Protects, Connects &amp;<br><em>Powers Your Business.</em></h1><p>End-to-end solutions in security and surveillance, IT infrastructure, workforce solutions, and digital services to help businesses operate more securely, efficiently, and digitally.</p><div class="hero-actions"><a class="button button-primary" href="services.html">Explore Our Solutions <span aria-hidden="true">→</span></a><a class="button button-outline" href="contact.html">Contact Us</a></div></div></section>
+    <section class="v5-hero" id="top" aria-labelledby="hero-title"><picture class="v5-hero-image"><source srcset="assets/photography/800/enterprise-security-it.jpg 800w, assets/photography/enterprise-security-it.jpg 1536w" sizes="100vw"><img src="assets/photography/enterprise-security-it.jpg" width="1536" height="864" fetchpriority="high" decoding="async" alt="Illustrative enterprise data-centre corridor with server infrastructure and a security camera."></picture><div class="v5-shell hero-content"><h1 id="hero-title">Technology That<br>Protects, Connects &amp;<br><em>Powers Your Business.</em></h1><p>End-to-end solutions in security and surveillance, IT infrastructure, workforce solutions, and digital services to help businesses operate more securely, efficiently, and digitally.</p><div class="hero-actions"><a class="button button-primary" href="services.html">Explore Our Solutions <span aria-hidden="true">→</span></a><a class="button button-outline" href="contact.html?type=contact-us">Contact Us</a></div></div></section>
     <section class="v5-shell solutions-strip" aria-label="NSIPL solutions"><a class="solution-card" href="services.html#security"><svg class="solution-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 23h23l6 7v9H16L8 32zM36 16l7 4v13l-6-2zM17 19l5-7h13l3 11"/><circle cx="27" cy="28" r="5"/></svg><span><strong>Security &amp;<br>Surveillance</strong><small>CCTV, IP Cameras,<br>Access Control</small></span><b>→</b></a><a class="solution-card" href="services.html#infrastructure"><svg class="solution-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="7" width="28" height="10" rx="2"/><rect x="10" y="20" width="28" height="10" rx="2"/><rect x="10" y="33" width="28" height="8" rx="2"/><path d="M16 12h2m0 13h2m0 12h2"/></svg><span><strong>IT Infrastructure</strong><small>Networking, Systems<br>&amp; Technical Support</small></span><b>→</b></a><a class="solution-card" href="neotimex.html"><svg class="solution-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="15" r="6"/><circle cx="31" cy="15" r="6"/><path d="M5 39c0-8 5-13 12-13s12 5 12 13M24 39c0-8 5-13 12-13s11 5 11 13"/></svg><span><strong>NeoTimex</strong><small>Employee Management<br>&amp; Payroll Solution</small></span><b>→</b></a><a class="solution-card" href="digital-launch.html"><svg class="solution-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c6 6 6 28 0 34M24 7c-6 6-6 28 0 34"/></svg><span><strong>Digital Launch</strong><small>Website Development<br>&amp; SEO</small></span><b>→</b></a></section>
     <section class="v5-shell v5-benefits" aria-labelledby="why-title"><div class="benefits-copy"><h2 id="why-title">Why NSIPL</h2><p>Reliable technology solutions. Measurable business impact.</p></div><div class="benefit-grid"><article><span>♢</span><h3>Trusted &amp; Reliable</h3><p>Secure and dependable solutions.</p></article><article><span>⚙</span><h3>End-to-End Expertise</h3><p>From setup to support.</p></article><article><span>⌁</span><h3>Business-Centric</h3><p>Solutions for your growth.</p></article><article><span>↗</span><h3>Future-Ready</h3><p>Built for tomorrow.</p></article></div></section>
     <section class="v5-shell location-wrap"><div class="location-card"><div><span class="location-pin">●</span><h2>Our Service Locations</h2><p>NSIPL operates from Pune, Maharashtra, supporting confirmed onsite and remote requirements.</p><a class="coverage-button" href="contact.html">Check Coverage Areas <span aria-hidden="true">→</span></a></div><svg class="india-mark" viewBox="0 0 160 190" aria-label="India service location graphic"><path d="M59 8l18 14 7 21 24 10-2 19 16 15-15 17 7 21-22 15-8 24-19 12-8-19-20-8-8-25-18-8 7-18-8-20 14-14 1-23 18-12z"/></svg></div></section>
-    <section class="v5-shell feature-panel neotimex-panel" aria-labelledby="neo-title"><div class="feature-copy"><p class="panel-label">Mobile-First Solution</p><h2 id="neo-title">Neo<span>Timex</span></h2><h3>Employee Management &amp; Payroll</h3><p>A mobile-first solution to simplify employee attendance, workforce management, leave tracking, and salary administration.</p><ul><li>Employee &amp; Attendance Management</li><li>Leave &amp; Shift Management</li><li>Salary &amp; Payroll Processing</li><li>Employee &amp; Admin Access</li></ul><a class="button button-primary" href="neotimex.html">Explore NeoTimex <span aria-hidden="true">→</span></a></div><div class="product-visual"><img src="assets/neotimex-index-final.png" width="1498" height="983" loading="lazy" decoding="async" alt="Illustrative NeoTimex employee management mobile and dashboard experience."></div></section>
-    <section class="v5-shell feature-panel digital-panel" aria-labelledby="digital-title"><div class="feature-copy"><h2 id="digital-title">Digital Launch</h2><p>Professional, mobile-ready websites designed to help businesses establish a stronger digital presence.</p><ul><li>Modern &amp; Responsive Design</li><li>SEO Ready</li><li>Business Enquiry Integration</li><li>Affordable Website Packages</li></ul><a class="button button-primary" href="digital-launch.html">Explore Website Packages <span aria-hidden="true">→</span></a></div><div class="product-visual"><img src="assets/digital-launch-showcase-v5.png" width="1672" height="941" loading="lazy" decoding="async" alt="Illustrative laptop and phone preview of a responsive business website."></div></section>`;
+    <section class="v5-shell feature-panel neotimex-panel" aria-labelledby="neo-title"><div class="feature-copy"><p class="panel-label">Mobile-First Solution</p><h2 id="neo-title">Neo<span>Timex</span></h2><h3>Employee Management &amp; Payroll</h3><p>A mobile-first solution to simplify employee attendance, workforce management, leave tracking, and salary administration.</p><ul><li>Employee &amp; Attendance Management</li><li>Leave &amp; Shift Management</li><li>Salary &amp; Payroll Processing</li><li>Employee &amp; Admin Access</li></ul><a class="button button-primary" href="neotimex.html">Explore NeoTimex <span aria-hidden="true">→</span></a></div><div class="product-visual"><img src="assets/product-visuals/neotimex-composition.jpg" srcset="assets/product-visuals/800/neotimex-composition.jpg 800w, assets/product-visuals/neotimex-composition.jpg 1498w" sizes="(max-width: 760px) 100vw, 50vw" width="1498" height="983" loading="lazy" decoding="async" alt="Illustrative NeoTimex employee-management mobile and dashboard composition."></div></section>
+    <section class="v5-shell feature-panel digital-panel" aria-labelledby="digital-title"><div class="feature-copy"><h2 id="digital-title">Digital Launch</h2><p>Professional, mobile-ready websites designed to help businesses establish a stronger digital presence.</p><ul><li>Modern &amp; Responsive Design</li><li>SEO Ready</li><li>Business Enquiry Integration</li><li>Affordable Website Packages</li></ul><a class="button button-primary" href="digital-launch.html">Explore Website Packages <span aria-hidden="true">→</span></a></div><div class="product-visual"><img src="assets/product-visuals/digital-launch-composition.jpg" srcset="assets/product-visuals/800/digital-launch-composition.jpg 800w, assets/product-visuals/digital-launch-composition.jpg 1536w" sizes="(max-width: 760px) 100vw, 50vw" width="1536" height="864" loading="lazy" decoding="async" alt="Illustrative responsive website composition across laptop, tablet, and phone."></div></section>`;
   const benefitSection = main.querySelector('.v5-benefits');
   const locationSection = main.querySelector('.location-wrap');
   if (benefitSection && locationSection) {
@@ -255,7 +255,7 @@ if (window.location.pathname.endsWith('/contact.html') && contactMain) {
         <h1>Start with the requirement<br /><em>you need to solve.</em></h1>
         <p>Tell us whether you are exploring CCTV and surveillance support, procurement guidance or NeoTimex mobile time attendance.</p>
       </div>
-      <img src="assets/surveillance-hero.jpg" width="1440" height="810" fetchpriority="high" alt="Conceptual surveillance environment for a security-services inquiry." />
+      <img src="assets/photography/surveillance-office.jpg" srcset="assets/photography/800/surveillance-office.jpg 800w, assets/photography/surveillance-office.jpg 1536w" sizes="(max-width: 760px) 100vw, 50vw" width="1536" height="864" fetchpriority="high" alt="Illustrative office security environment for a services enquiry." />
     </section>
     <section class="contact-page section">
       <aside class="contact-methods">
@@ -264,35 +264,102 @@ if (window.location.pathname.endsWith('/contact.html') && contactMain) {
         <a href="services.html"><span>01</span><strong>CCTV & surveillance services</strong><b>↗</b></a>
         <a href="services.html#planning"><span>02</span><strong>Planning & procurement guidance</strong><b>↗</b></a>
         <a href="neotimex.html"><span>03</span><strong>NeoTimex product enquiries</strong><b>↗</b></a>
-        <div class="contact-approval"><strong>Contact Neo Systems</strong><p><a href="tel:+917499711255">+91 74997 11255</a><br /><a href="mailto:info.neosystems@gmail.com">info.neosystems@gmail.com</a><br /><a href="https://wa.me/917499711255?text=Hello%20Neo%20Systems%2C%20I%20would%20like%20to%20discuss%20a%20requirement." target="_blank" rel="noopener noreferrer">Message us on WhatsApp ↗</a></p><p><strong>Visit us</strong><br />Avadhoot Complex, Office No 2, Sr No 32, Bharti VidyaPeeth, Ambegaon, Maharastra Pune-411046</p></div>
+        <div class="contact-approval"><strong>Approved contact channels</strong><p><a href="tel:+917499711255">Call +91 74997 11255</a><br /><a href="mailto:info.neosystems@gmail.com">Email info.neosystems@gmail.com</a><br /><a href="https://wa.me/917499711255?text=Hello%20Neo%20Systems%2C%20I%20would%20like%20to%20discuss%20a%20requirement." target="_blank" rel="noopener noreferrer">WhatsApp click-to-chat ↗</a></p><p><strong>Visit us</strong><br />Avadhoot Complex, Office No 2, Sr No 32, Bharti VidyaPeeth, Ambegaon, Maharastra Pune-411046</p></div>
       </aside>
       <section class="inquiry-panel" aria-labelledby="inquiry-title">
         <p class="section-kicker">Inquiry details</p>
         <h2 id="inquiry-title">Tell us about your requirement.</h2>
-        <p>Share a few details so the right conversation can be prepared.</p>
-        <form id="inquiry-form">
-          <label>Full name<input name="name" autocomplete="name" required placeholder="Your name" /></label>
-          <label>Work email<input name="email" type="email" autocomplete="email" required placeholder="you@company.com" /></label>
-          <label>Company<input name="company" autocomplete="organization" required placeholder="Organisation name" /></label>
-          <label>Phone<input name="phone" type="tel" autocomplete="tel" required placeholder="Phone number" /></label>
-          <label class="form-wide">Inquiry type<select name="type" required><option>CCTV & surveillance services</option><option>Planning & procurement guidance</option><option>NeoTimex mobile time attendance</option><option>Other</option></select></label>
-          <label class="form-wide">How can we help?<textarea name="message" rows="5" required placeholder="Briefly describe your site, team or requirement"></textarea></label>
-          <div class="form-wide"><button class="button button-primary" type="submit">Prepare inquiry</button><p class="form-status" aria-live="polite"></p></div>
+        <p>Send a secure enquiry, or use an approved direct contact channel.</p>
+        <form id="inquiry-form" action="/api/enquiry" method="post" novalidate>
+          <label>Full name<input name="name" autocomplete="name" required minlength="2" maxlength="100" placeholder="Your name" /></label>
+          <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@company.com" /></label>
+          <label>Company<input name="company" autocomplete="organization" required minlength="2" maxlength="160" placeholder="Organisation name" /></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" required minlength="7" maxlength="40" placeholder="Phone number" /></label>
+          <label class="form-wide">Enquiry type<select name="intent" required><option value="contact-us">Contact Us</option><option value="request-quote">Request a Quote</option><option value="neotimex-demo">NeoTimex Demo Request</option><option value="website-consultation">Website Consultation</option></select></label>
+          <label class="form-wide">How can we help?<textarea name="message" rows="5" required minlength="10" maxlength="3000" placeholder="Briefly describe your requirement"></textarea></label>
+          <label class="form-wide enquiry-consent"><input name="consent" type="checkbox" required /> I agree that Neo Systems may use these details to respond to this enquiry.</label>
+          <div class="enquiry-honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="form-wide"><div id="turnstile-widget" aria-label="Spam protection"></div><button class="button button-primary" type="submit">Send secure enquiry</button><p class="form-status" role="status" aria-live="polite"></p></div>
         </form>
       </section>
     </section>
     <section class="contact-location section"><p class="section-kicker">Location & availability</p><h2>Contact details will be published with approval.</h2><p>Before launch, confirm the business address, coverage area, enquiry recipient and privacy process for submitted requests.</p></section>`;
 
   const inquiryForm = document.querySelector('#inquiry-form');
-  inquiryForm?.addEventListener('submit', (event) => {
+  const intent = new URLSearchParams(window.location.search).get('type');
+  if (intent && inquiryForm?.elements.intent?.querySelector(`option[value="${intent}"]`)) inquiryForm.elements.intent.value = intent;
+  const status = inquiryForm?.querySelector('.form-status');
+  const submitButton = inquiryForm?.querySelector('button[type="submit"]');
+  let turnstileToken = '';
+  const setStatus = (message, state = 'error') => {
+    if (!status) return;
+    status.textContent = message;
+    status.dataset.state = state;
+  };
+  const readJson = async (response) => {
+    const contentType = response.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) return null;
+    try {
+      return await response.json();
+    } catch {
+      return null;
+    }
+  };
+  const loadTurnstile = (siteKey) => new Promise((resolve, reject) => {
+    if (window.turnstile) return resolve(window.turnstile);
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async = true;
+    script.defer = true;
+    script.onload = () => resolve(window.turnstile);
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+  const configureEnquiry = async () => {
+    if (!inquiryForm || !submitButton) return;
+    submitButton.disabled = true;
+    try {
+      const response = await fetch('/api/enquiry', { headers: { Accept: 'application/json' }, cache: 'no-store' });
+      const config = await readJson(response);
+      if (!response.ok || !config?.ready || !config.turnstileSiteKey) throw new Error('Online enquiries are not configured. Please call, email, or use WhatsApp.');
+      const turnstile = await loadTurnstile(config.turnstileSiteKey);
+      turnstile.render('#turnstile-widget', { sitekey: config.turnstileSiteKey, callback: (token) => { turnstileToken = token; }, 'expired-callback': () => { turnstileToken = ''; } });
+      submitButton.disabled = false;
+      setStatus('Spam protection is ready. Your enquiry will be confirmed only after secure delivery.', 'ready');
+    } catch (error) {
+      setStatus(error.message || 'Online enquiries are currently unavailable. Please use phone, email, or WhatsApp.');
+    }
+  };
+  configureEnquiry();
+  inquiryForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
-    inquiryForm.querySelector('.form-status').textContent = 'Inquiry routing will be enabled once the approved Neo Systems contact channel is added.';
+    if (!inquiryForm.checkValidity()) return inquiryForm.reportValidity();
+    if (!turnstileToken) return setStatus('Complete the spam-protection check before sending your enquiry.');
+    submitButton.disabled = true;
+    setStatus('Securely sending your enquiry…', 'pending');
+    const formData = new FormData(inquiryForm);
+    const payload = Object.fromEntries(formData.entries());
+    payload.consent = formData.get('consent') === 'on';
+    payload.turnstileToken = turnstileToken;
+    payload.source = window.location.pathname;
+    try {
+      const response = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+      const result = await readJson(response);
+      if (!response.ok || result?.accepted !== true) throw new Error(result?.error || 'Online enquiries are currently unavailable. Please call, email, or use WhatsApp.');
+      inquiryForm.reset();
+      turnstileToken = '';
+      setStatus(`Your enquiry was securely received. Reference: ${result.reference}`, 'success');
+    } catch (error) {
+      setStatus(error.message || 'We could not deliver your enquiry. Please call, email, or use WhatsApp.');
+    } finally {
+      submitButton.disabled = false;
+    }
   });
 }
 
 const visualPageSets = {
   'neotimex.html': [
-    ['assets/neotimex-page-hero.png', 'NeoTimex mobile attendance app and employee management dashboard.', 'Mobile-first workforce experience'],
+    ['assets/neotimex-page-hero.png', 'Illustrative NeoTimex mobile attendance and employee-management composition.', 'Mobile-first workforce experience'],
     ['assets/visuals/network-3d-1360.webp', 'Connected workplace technology and systems infrastructure.', 'Connected workplace systems'],
   ],
   'digital-launch.html': [
